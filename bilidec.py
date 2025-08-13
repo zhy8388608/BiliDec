@@ -4,8 +4,8 @@ import subprocess
 import sys
 from urllib.parse import urlparse
 
-script_path = ""
-script_dir = ""
+script_path = sys.argv[0]
+script_dir = os.path.dirname(script_path)
 
 
 def remove_first_9_bytes(input_file, output_file, buffer_size=8192):
@@ -117,11 +117,9 @@ def process_video(input_folder, output_folder):
 
 
 if __name__ == "__main__":
-    script_path = sys.argv[0]
-    script_dir = os.path.dirname(script_path)
-
     if len(sys.argv) < 2:
         print(f"Usage: {script_path} <bilibili_folder> [<output_folder>]")
+        os.system("pause")
         sys.exit(1)
 
     input_folder = sys.argv[1]
